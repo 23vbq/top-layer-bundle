@@ -52,9 +52,12 @@ export default class extends Controller {
     }
 
     // Done here and not in the toast controller, which is loaded lazily: the page may be cached
-    // before the first toast gets its controller
+    // before the first toast gets its controller. Only toasts are marked: an overridden container
+    // template may hold other elements, which have to survive a restore from the cache.
     #markShown() {
-        for (const toast of this.element.children) {
+        const toasts = this.element.querySelectorAll(':scope > [data-controller~="23vbq--top-layer-bundle--toast"]');
+
+        for (const toast of toasts) {
             toast.setAttribute('data-shown', '');
         }
     }
