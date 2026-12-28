@@ -105,6 +105,11 @@ final class TopLayerBundle extends AbstractBundle
             return false;
         }
 
+        // Since Symfony 8.2, AssetMapper is configured by its own bundle instead of FrameworkBundle.
+        if (isset($bundlesMetadata['AssetMapperBundle'])) {
+            return true;
+        }
+
         $frameworkBundlePath = $bundlesMetadata['FrameworkBundle']['path'] ?? null;
 
         return \is_string($frameworkBundlePath) && is_file($frameworkBundlePath.'/Resources/config/asset_mapper.php');
