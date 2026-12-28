@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The bundle's assets are exposed to AssetMapper again on Symfony 8.2, where AssetMapper's configuration moved from FrameworkBundle to its own bundle
+
 ## [0.2.1] - 2026-11-26
 
 ### Added
