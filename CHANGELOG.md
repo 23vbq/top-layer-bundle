@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The bundle's assets are exposed to AssetMapper again on Symfony 8.2, where AssetMapper's configuration moved from FrameworkBundle to its own bundle
+- A toast no longer disappears right away when the same response navigates a Turbo Frame and changes the URL, e.g. with `top_layer_refresh_frame(frame, url, true)`. Toasts are no longer marked `data-turbo-temporary`; the `top-layer` controller removes the copies restored from Turbo's cache. If you override `toast.html.twig`, remove the attribute there too
 
 ## [0.2.1] - 2026-11-26
 
