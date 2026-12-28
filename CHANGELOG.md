@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-28
+
 ### Fixed
 
 - The bundle's assets are exposed to AssetMapper again on Symfony 8.2, where AssetMapper's configuration moved from FrameworkBundle to its own bundle
@@ -44,7 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Turbo Stream actions `close_dialog`, `reload_frame`, `refresh_frame` and `visit_parent_frame`, with the `TopLayerStream` PHP helper and `top_layer_*` Twig functions
 - Requires Turbo 8 (`@hotwired/turbo` `^8.0`, `symfony/ux-turbo` `^2.15`)
 
-[Unreleased]: https://github.com/23vbq/top-layer-bundle/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/23vbq/top-layer-bundle/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/23vbq/top-layer-bundle/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/23vbq/top-layer-bundle/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/23vbq/top-layer-bundle/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/23vbq/top-layer-bundle/releases/tag/v0.1.0
