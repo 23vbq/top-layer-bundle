@@ -7,11 +7,21 @@ export default class extends Controller {
     #observer = null;
     #body = null;
 
+    // Turbo's cache keeps a clone of the page, so toasts already marked when the controller is
+    // created are copies of toasts shown before. data-turbo-temporary would also remove the
+    // toasts still on the page when a frame navigation changes the URL.
+    initialize() {
+        this.element.querySelectorAll(':scope > [data-shown]').forEach((toast) => toast.remove());
+    }
+
     connect() {
         this.#body = document.body;
+        this.#markShown();
         this.#raise();
 
         this.#observer = new MutationObserver((records) => {
+            this.#markShown();
+
             if (records.some((record) => this.#affectsStacking(record))) {
                 this.#raise();
             }
@@ -38,6 +48,17 @@ export default class extends Controller {
             && !document.getElementById(this.element.id)
         ) {
             this.#body.append(this.element);
+        }
+    }
+
+    // Done here and not in the toast controller, which is loaded lazily: the page may be cached
+    // before the first toast gets its controller. Only toasts are marked: an overridden container
+    // template may hold other elements, which have to survive a restore from the cache.
+    #markShown() {
+        const toasts = this.element.querySelectorAll(':scope > [data-controller~="23vbq--top-layer-bundle--toast"]');
+
+        for (const toast of toasts) {
+            toast.setAttribute('data-shown', '');
         }
     }
 

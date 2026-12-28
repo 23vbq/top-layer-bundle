@@ -49,9 +49,9 @@ final class ToastRenderingTest extends IntegrationTestCase
         self::assertStringNotContainsString('aria-live', $html);
     }
 
-    public function testToastIsLeftOutOfTurboCache(): void
+    public function testToastIsNotRemovedBeforeTurboCachesPage(): void
     {
-        self::assertStringContainsString('data-turbo-temporary', $this->renderToast('success', 'Saved'));
+        self::assertStringNotContainsString('data-turbo-temporary', $this->renderToast('success', 'Saved'));
     }
 
     public function testTimerPausesOnHoverAndFocus(): void

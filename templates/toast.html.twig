@@ -4,7 +4,6 @@
 {%- set message = flash.message|default(null) -%}
 {%- set delay = top_layer_toast_delay(type) -%}
 <div class="top-layer-toast top-layer-toast--{{ type }}"
-     data-turbo-temporary
      data-controller="23vbq--top-layer-bundle--toast"
      data-23vbq--top-layer-bundle--toast-delay-value="{{ delay }}"
      data-action="pointerenter->23vbq--top-layer-bundle--toast#pointerEnter pointerleave->23vbq--top-layer-bundle--toast#pointerLeave focusin->23vbq--top-layer-bundle--toast#focusIn focusout->23vbq--top-layer-bundle--toast#focusOut">

@@ -19,7 +19,7 @@ Add the container to your base layout:
 </body>
 ```
 
-The container is a fixed element in the bottom right corner and an `aria-live="polite"` region, so screen readers announce each toast added to it once they finish what they are reading. Right after the container, the template renders the pending flashes with `_flashes.html.twig`, which turns each of them into a `<turbo-stream action="append">`. Turbo runs it as soon as it is in the page, so flashes added before a redirect show up after it. Toasts are marked `data-turbo-temporary`, so they don't come back from Turbo's cache when navigating back.
+The container is a fixed element in the bottom right corner and an `aria-live="polite"` region, so screen readers announce each toast added to it once they finish what they are reading. Right after the container, the template renders the pending flashes with `_flashes.html.twig`, which turns each of them into a `<turbo-stream action="append">`. Turbo runs it as soon as it is in the page, so flashes added before a redirect show up after it. A toast stays open when a frame navigation changes the URL, and it doesn't come back from Turbo's cache when navigating back.
 
 ## Turbo Stream and Turbo Frame responses
 
